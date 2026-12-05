@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Agents.js" as Agents
 import "Model.js" as Model
@@ -75,8 +76,8 @@ Panel {
     || parallelField.field.activeFocus || perMinField.field.activeFocus || perDayField.field.activeFocus
   readonly property var settingsItems: computeSettingsItems()
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.55)
   // Yellow for "suspicious" and other warnings: the theme's own yellow or an
   // amber (Service.warningColor), so it never reads as "malicious" red.
@@ -1880,7 +1881,7 @@ Panel {
         opened: root.confirmOpen
         message: root.confirmMessage()
         confirmText: root.confirmLabel()
-        background: Color.popups.background
+        background: Commons.Color.popups.background
         foreground: root.foreground
         fontFamily: root.fontFamily
         onCanceled: root.resolveConfirm(false)

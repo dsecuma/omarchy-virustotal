@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 import "Scripts.js" as Scripts
 
@@ -143,12 +143,12 @@ Item {
   // on dark themes and darker on light ones.
   property string themeYellow: ""
   readonly property color warningColor: themeYellow !== "" ? themeYellow
-    : Qt.hsla(0.11, 0.85, Color.foreground.hslLightness > 0.5 ? 0.62 : 0.4, 1)
+    : Qt.hsla(0.11, 0.85, Commons.Color.foreground.hslLightness > 0.5 ? 0.62 : 0.4, 1)
   // Omarchy reads colors.toml at startup and gets theme switches over IPC
   // after replacing the theme directory, so a file watch would go stale:
   // re-read the file whenever the base palette changes instead.
-  readonly property string paletteKey: String(Color.foreground) + String(Color.background)
-    + String(Color.accent) + String(Color.urgent)
+  readonly property string paletteKey: String(Commons.Color.foreground) + String(Commons.Color.background)
+    + String(Commons.Color.accent) + String(Commons.Color.urgent)
   onPaletteKeyChanged: themeColorsFile.reload()
 
   // --- private ---------------------------------------------------------------
@@ -383,7 +383,7 @@ Item {
   // Read only, for themeYellow; the same file Omarchy's Color singleton reads.
   FileView {
     id: themeColorsFile
-    path: String(Color.currentThemePath || root.homeDir + "/.local/state/omarchy/current/theme") + "/colors.toml"
+    path: String(Commons.Color.currentThemePath || root.homeDir + "/.local/state/omarchy/current/theme") + "/colors.toml"
     watchChanges: false
     printErrors: false
     onLoaded: root.themeYellow = Model.themeYellow(themeColorsFile.text())

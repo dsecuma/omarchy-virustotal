@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Bar entry point: the VirusTotal mark with a status dot, plus Panel.qml.
@@ -38,8 +39,8 @@ BarWidget {
     : (fallbackLoader.item ? fallbackLoader.item : null)
   readonly property string status: root.service ? String(root.service.barStatus || "idle") : "idle"
 
-  readonly property color iconColor: root.bar ? root.bar.barForeground : Color.foreground
-  readonly property color urgent: root.bar ? root.bar.urgent : Color.urgent
+  readonly property color iconColor: root.bar ? root.bar.barForeground : Commons.Color.foreground
+  readonly property color urgent: root.bar ? root.bar.urgent : Commons.Color.urgent
 
   function open() {
     if (panelLoader.item) panelLoader.item.open()
@@ -79,8 +80,8 @@ BarWidget {
     return "VirusTotal"
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   onBarChanged: injectPanel()
   onServiceChanged: injectPanel()

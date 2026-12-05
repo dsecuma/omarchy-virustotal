@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Agents.js" as Agents
 import "Model.js" as Model
@@ -31,8 +32,8 @@ Column {
     items.push("ask")
     return items
   }
-  readonly property color foreground: panel ? panel.foreground : Color.foreground
-  readonly property color dim: panel ? panel.dim : Color.foreground
+  readonly property color foreground: panel ? panel.foreground : Commons.Color.foreground
+  readonly property color dim: panel ? panel.dim : Commons.Color.foreground
   readonly property string fontFamily: panel ? panel.fontFamily : Style.font.family
 
   signal cursorRequested(int index)
