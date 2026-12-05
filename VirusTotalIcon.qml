@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 
 // VirusTotal mark drawn natively (same approach as Omarchy's TailscaleIcon and
 // DropboxIcon), so it follows the theme colour instead of shipping a bitmap.
@@ -8,7 +9,7 @@ Item {
   id: root
 
   property real iconSize: Style.font.icon
-  property color color: Color.foreground
+  property color color: Commons.Color.foreground
 
   width: iconSize * 100 / 89
   height: iconSize

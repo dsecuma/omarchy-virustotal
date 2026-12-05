@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -21,8 +22,8 @@ Column {
   readonly property var plugins: scanner && scanner.plugins ? scanner.plugins : []
   readonly property bool enabledSetting: !!service && service.pluginScanEnabled === true
   readonly property bool active: !!service && service.pluginScannerActive === true
-  readonly property color foreground: panel ? panel.foreground : Color.foreground
-  readonly property color dim: panel ? panel.dim : Color.foreground
+  readonly property color foreground: panel ? panel.foreground : Commons.Color.foreground
+  readonly property color dim: panel ? panel.dim : Commons.Color.foreground
   readonly property string fontFamily: panel ? panel.fontFamily : Style.font.family
 
   signal openSettings()
